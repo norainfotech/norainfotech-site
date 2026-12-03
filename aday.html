@@ -121,7 +121,10 @@ footer span{display:flex;flex-wrap:wrap;gap:24px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media (max-width:960px){.cvs{padding:0 24px 48px}.cvf{padding:28px 20px}}
 
-.pt{max-width:940px;padding:0 64px 72px}
+.pt{max-width:none;padding:0 64px 72px}
+@media(min-width:961px){#p-app{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px}#p-app[hidden]{display:none}#p-app>*{grid-column:1/-1}#p-app>.steps{grid-column:1;grid-row:1}#p-app>.pt-top{grid-column:2;grid-row:1;margin:0;align-self:start}#p-app>.pt-top .who:empty{display:none}}
+body:has(#p-app:not([hidden])) .head{display:none}
+#h3s{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pt-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:0 0 30px}
 .who{font-size:15px;color:#5B6778}
 .btn2{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;background:#fff;color:#153A72;border:1px solid #153A72;font:500 15px Inter,system-ui,sans-serif;cursor:pointer;transition:background .2s}
@@ -158,7 +161,7 @@ footer span{display:flex;flex-wrap:wrap;gap:24px}
 .chip-file .fn svg{flex:none;color:#1B6E3A}.chip-file small{display:block;color:#5B6778;font-weight:400;font-size:13px}
 .ck{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:#5B6778;margin:0 0 6px}.ck input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:#153A72}
 .note-ok{display:flex;gap:12px;align-items:flex-start;background:#EEF3FB;border:1px solid #CFDCF2;color:#153A72;border-radius:14px;padding:14px 18px;font-size:15px;line-height:1.5;margin:6px 0 24px}
-.note-ok svg{flex:none;margin-top:2px}
+.note-ok svg{flex:none;margin-top:2px}.note-h{display:block;font-size:21px;line-height:1.3;margin-bottom:4px;color:#0F2B5B}.note-ok span#note-t{font-size:14px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.g2 .full{grid-column:1/-1}
 .pp label.f{display:block;margin:0 0 18px;font-size:14px;font-weight:500;color:#3D4859}
 .f .lb{display:flex;align-items:center;gap:8px;margin-bottom:6px}
@@ -173,21 +176,28 @@ footer span{display:flex;flex-wrap:wrap;gap:24px}
 .tags .tg2 button{border:0;background:none;color:#153A72;font-size:16px;line-height:1;cursor:pointer;padding:0 4px;border-radius:50%}
 .tags input{flex:1;min-width:140px;border:0!important;padding:6px 4px!important;box-shadow:none!important;background:transparent!important}
 .hint{font-size:13px;color:#8590A2;margin:6px 0 0;font-weight:400}
-fieldset.q{border:0;margin:0 0 24px;padding:0}fieldset.q legend{padding:0;margin:0 0 10px;font-size:15px;font-weight:600;color:#0E1B2E}
-.chs{display:flex;flex-wrap:wrap;gap:10px}
+.q{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 16px;margin:0 0 14px;padding:0}.q>.qt{flex:0 0 190px;padding-top:7px;font-size:15px;font-weight:600;color:#0E1B2E}.q>.chs,.q>#langs{flex:1 1 280px;min-width:0}.q.rb{display:block}@media(max-width:640px){.q>.qt{flex-basis:100%;padding-top:0}}
+.chs{display:flex;flex-wrap:wrap;gap:8px}
 .ch{position:relative}.ch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.ch>span{display:inline-flex;align-items:center;padding:11px 18px;border:1px solid #DDE3EC;border-radius:999px;background:#fff;font-size:15px;font-weight:500;color:#3D4859;transition:all .15s}
+.ch>span{display:inline-flex;align-items:center;padding:7px 14px;border:1px solid #DDE3EC;border-radius:999px;background:#fff;font-size:14px;font-weight:500;color:#3D4859;transition:all .15s}
 .ch:hover>span{border-color:#153A72}
 .ch input:checked+span{background:#153A72;border-color:#153A72;color:#fff}
 .ch input:focus-visible+span{outline:3px solid #6B93D6;outline-offset:2px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row-a{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:10px}
 .msg{margin:12px 0 0;font-size:15px;min-height:22px;color:#B3261E}.msg.ok{color:#1B6E3A}
-.sum{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#F7F9FC;border:1px solid #E6E9EE;border-radius:14px;padding:14px 18px;margin:0 0 22px;font-size:14px;color:#3D4859}
-.sum a{color:#153A72;font-weight:600;cursor:pointer;text-decoration:underline}
+.sumw{display:flex;gap:10px;align-items:center;margin:0 0 22px}.sumw[hidden]{display:none}.sumw .sum{flex:1;min-width:0}.sumw #jcareer{flex:none}.sum{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:#F7F9FC;border:1px solid #E6E9EE;border-radius:14px;padding:14px 18px;margin:0;font-size:14px;color:#3D4859}
+.sum a{color:#153A72;font-weight:600;cursor:pointer;text-decoration:underline}.sum a.sum-cv{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:#fff;border:1px solid #DDE3EC;border-radius:999px;padding:5px 12px;max-width:260px}.sum a.sum-cv:hover{border-color:#153A72}.sum a.sum-cv span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sum a.sum-cv[hidden]{display:none}#sum-t{flex:1}
 .jsearch{margin:0 0 26px;padding:0 0 22px;border-bottom:1px solid #E6E9EE}
-.jrow{display:flex;gap:10px;flex-wrap:wrap}.jrow input{flex:1;min-width:220px;padding:13px 14px;border:1px solid #DDE3EC;border-radius:10px;font:inherit;font-size:16px}.jrow .btn{border:0;cursor:pointer;font-family:inherit}.jrow .btn[disabled]{opacity:.6}
+.jrow{display:flex;gap:10px;flex-wrap:wrap}.jrow input{flex:1;min-width:220px;padding:13px 14px;border:1px solid #DDE3EC;border-radius:10px;font:inherit;font-size:16px}.jrow .btn{border:0;cursor:pointer;font-family:inherit}.jrow .btn[disabled]{opacity:.45;cursor:default}.prem{margin:14px 0;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,#0F2A52,#153A72 60%,#2B5BA8);color:#fff;box-shadow:0 8px 24px rgba(21,58,114,.25)}.prem[hidden]{display:none}.prem b{display:block;font-size:17px;margin:8px 0 4px}.prem p{margin:0;opacity:.85;font-size:14px}.prem .pb{display:inline-block;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.18);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
 .jb{border:1px solid #E6E9EE;border-radius:14px;padding:18px 20px;margin:12px 0 0;background:#fff}.jb h4{margin:0 0 4px;font-size:18px}.jb .meta{margin:0 0 10px;color:#5B6778;font-size:14px}
+.jb .jtop{display:grid;grid-template-columns:1fr 230px;gap:18px;align-items:start}.jb .jr{display:flex;flex-direction:column;gap:7px}.jb .jr .btn2{padding:8px 12px;font-size:13.5px;text-align:center;width:100%;box-sizing:border-box}.jb .jr .btn2.on{background:#EEF3FB;border-color:#153A72;color:#153A72}.jb .jr .hide{opacity:.7;border-style:dashed}.jb .jp{max-height:420px;overflow:auto}.jsplit{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:20px;align-items:start;width:100%}.jdet .chips2{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.jdet .chip2{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:#F1F4F9;color:#2B3A52;font-size:13px;font-weight:500}.jdet .chip2.r{background:#E7F5EC;color:#1B6E3A}.jdet .chip2.h{background:#FFF4E0;color:#8A5A00}.jdet .chip2.y{background:#EEF3FB;color:#153A72}.jdet .meta{margin:0 0 10px}.jdet .src{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:6px;background:#EEF3FB;color:#153A72;font-size:12px;font-weight:600}.jlist .jb{cursor:pointer;margin:0 0 12px}.jlist .jb.sel{border-color:#153A72;box-shadow:0 0 0 2px #153A72 inset}.jlist .jb h4{margin:6px 0 4px;font-size:16px}.jdet{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;background:#fff;border:1px solid #E6E9EE;border-radius:16px;padding:22px}.jdet[hidden]{display:none}.jdet h3{margin:0 0 6px;font-size:21px}.jdet .dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.jdet .dact{display:flex;align-items:center;gap:8px;flex:none;margin:0}.jdet .dact .go{padding:7px 12px;font-size:13px;text-decoration:none;white-space:nowrap}.jdet .lnk{background:none;border:0;color:#5B6778;font:inherit;font-size:14px;cursor:pointer;text-decoration:underline}.jdet .btn{border:0;cursor:pointer;font-family:inherit;text-decoration:none}.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid #E6E9EE;padding-bottom:10px;margin-bottom:14px}.tabs button{border:0;background:#F1F4F9;color:#2B3A52;padding:8px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}.tabs button.on{background:#153A72;color:#fff}.jdet .jp{margin:0;max-height:none;overflow:visible}.jdet .jp.aiout{background:#F7F9FC}.sg{margin:0 0 14px}.sg b{display:block;margin-bottom:6px;font-size:14px}.sg b.g{color:#1B6E3A}.sg b.w{color:#B3261E}.jdet .k{display:inline-block;background:#F3F5F8;border-radius:999px;padding:3px 11px;margin:0 6px 6px 0;font-size:14px}.aistart{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.aistart p{margin:0}@media(max-width:900px){.jsplit{grid-template-columns:1fr}.jdet{position:static;max-height:none;margin:0 0 14px}}
+.jdet .dact .btn2{padding:9px 16px;font-size:14px;text-decoration:none}.jdet .dact .btn.act{box-shadow:0 0 0 3px rgba(21,58,114,.25)}.jdet .ic{background:none;border:1px solid #DDE3EC;border-radius:10px;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;color:#5B6778;cursor:pointer}.jdet .ic:hover{background:#F1F4F9;color:#B3261E}.jtxt{font-size:15px;line-height:1.65;color:#2B3A52}.jtxt p{margin:0 0 10px}.jtxt h5{margin:18px 0 6px;font-size:15px;color:#153A72}.jtxt ul{margin:0 0 12px;padding-left:20px}.jtxt li{margin:0 0 5px}.jdet .jp .jtxt{max-height:none}
+.exh{margin:26px 0 8px;font-size:17px;color:#153A72}@media(max-width:700px){.jb .jtop{grid-template-columns:1fr}}
 .aibtns{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}.aibtns .btn2{padding:9px 16px;font-size:14px}
+.mf{margin:16px 0 4px;padding:16px 18px;border:1px solid #E6E9EE;border-radius:16px;background:linear-gradient(180deg,#fff,#F7F9FC)}.mf-h{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}.mf-t{font-weight:600;font-size:14px;color:#0E1B2E}.mf-v{font-weight:700;font-size:14px;color:#153A72;background:#EEF3FB;border-radius:999px;padding:3px 12px}.mf-n{margin:10px 0 0;font-size:13px;color:#5B6778}
+.rng{position:relative;height:28px}.rng-tr{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:4px;background:#DDE3EC}.rng-fill{position:absolute;top:12px;height:4px;border-radius:4px;background:#153A72}
+.rng input[type=range]{position:absolute;left:0;top:0;width:100%;height:28px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}.rng input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #153A72;cursor:pointer;box-shadow:0 1px 4px rgba(14,27,46,.25)}.rng input[type=range]::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #153A72;cursor:pointer}.rng input[type=range]::-webkit-slider-runnable-track{background:none}.rng input[type=range]::-moz-range-track{background:none}
+.jb .chips2{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.jb .chip2{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#F1F4F9;color:#2B3A52;font-size:13px;font-weight:500}.jb .chip2.r{background:#E7F5EC;color:#1B6E3A}.jb .chip2.h{background:#FFF4E0;color:#8A5A00}.jb .chip2.y{background:#EEF3FB;color:#153A72}
 .aiout{margin:12px 0 0;padding:14px 16px;background:#F7F9FC;border:1px solid #E6E9EE;border-radius:12px;white-space:pre-wrap;font-size:15px;line-height:1.6}
 .aiout .ai-h{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#5B6778;margin:0 0 8px;font-weight:600}
 .sc2{float:right;margin-left:12px;font-weight:600;color:#153A72;background:#EEF3FB;border-radius:999px;padding:4px 12px;font-size:14px}
@@ -207,7 +217,7 @@ details.acct summary::-webkit-details-marker{display:none}details.acct summary::
 details.acct .in{padding-top:18px}
 .pp select{padding:13px 12px;border:1px solid #DDE3EC;border-radius:10px;font:inherit;font-size:16px;color:#0E1B2E;background:#fff}
 .rate{display:flex;gap:10px;max-width:360px}.rate input{flex:1}
-.btn2.sm{padding:8px 16px;font-size:14px}
+.btn2.sm,.btn.sm{padding:8px 16px;font-size:14px}.jrow{align-items:stretch}.jrow .btn.sm,.sumw .btn2.sm{box-sizing:border-box;padding:0 18px;font:500 14px Inter,system-ui,sans-serif;border:1px solid #153A72;justify-content:center;white-space:nowrap}.sumw .btn2.sm{min-height:38px;padding:0 22px}.jrow .btn.sm{padding:0 22px}
 .pcard{border:1px solid #DDE3EC;border-radius:14px;padding:20px 22px;margin:0 0 16px;background:#fff}
 .ph-t{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}.ph-t h3{margin:0;font-size:17px;color:#0E1B2E}
 .pv{font-size:15px;color:#3D4859;line-height:1.7}.pv div{display:flex;gap:10px}.pv b{flex:none;width:150px;color:#5B6778;font-weight:500}
@@ -219,9 +229,9 @@ details.acct .in{padding-top:18px}
 .ic-back{width:40px;height:40px;border-radius:50%;border:1px solid #DDE3EC;background:#fff;color:#153A72;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}.ic-back:hover{background:#EEF3FB}
 .lrow{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:0 0 10px}
 .lrow label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:#5B6778;font-weight:500}
-.lrow select{padding:10px 10px;font-size:15px;min-width:92px}.lrow select.lg{min-width:150px}
+.lrow select{padding:9px 8px;font-size:14px;min-width:76px}.lrow select.lg{min-width:122px}.lrow #lang-add{white-space:nowrap;margin:0 0 1px auto}
 .lrow .rm{width:38px;height:38px;border:0;background:none;color:#8590A2;font-size:22px;cursor:pointer;border-radius:50%}.lrow .rm:hover{background:#F3F5F8;color:#B3261E}
-.tf{display:contents}.tf em{font-style:normal;font-size:14px;color:#5B6778;margin:0 2px 0 10px;align-self:center}
+.q.tv>.qt{flex-basis:300px}.tf{flex:0 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:2px}.tf[hidden]{display:none}.tf em{font-style:normal;font-size:14px;color:#5B6778;margin:0 4px 0 0}.tf .ch input:checked+span{background:#EEF3FB;border-color:#153A72;color:#153A72}@media(max-width:640px){.q.tv>.qt{flex-basis:100%}}
 .pt [hidden]{display:none!important}
 @media (max-width:960px){.pt{padding:0 20px 48px}.pp{padding:24px 20px}.g2{grid-template-columns:1fr}.pp h2{font-size:24px}.st-s{display:none}.st-l{font-size:13px}.dz{padding:26px 16px}}
 </style>
@@ -233,25 +243,24 @@ details.acct .in{padding-top:18px}
 <a class="nl" href="consulting.html"><span class="tr">Danışmanlık</span><span class="en">Consulting</span></a>
 <a class="nl on" href="outsourcing.html"><span class="tr">Dış Kaynak</span><span class="en">Outsourcing</span></a>
 <a class="nl" href="apps.html"><span class="tr">Uygulama Geliştirme</span><span class="en">Application Development</span></a>
-<a class="nl" href="digital.html"><span class="tr">Dijital</span><span class="en">Digital</span></a>
 <a class="nl" href="about.html"><span class="tr">Hakkımızda</span><span class="en">About</span></a>
 <span class="tg" role="group" aria-label="Language"><i></i><button type="button" data-l="tr" aria-pressed="true">TR</button><button type="button" data-l="en" aria-pressed="false">EN</button></span>
 </nav>
 </header>
 <main>
-<div class="head"><h1><span class="tr">Aday portalı</span><span class="en">Candidate portal</span></h1><p class="sub"><span class="tr">Size uygun ilanları görmek için bilgilerinizi girin.</span><span class="en">Enter your details to see the roles that suit you.</span></p></div>
+<div class="head"><h1><span class="tr">Aday portalı</span><span class="en">Candidate portal</span></h1></div>
 <div class="pt" id="p-load"><p class="ph"><span class="tr">Yükleniyor…</span><span class="en">Loading…</span></p></div>
 <div class="pt" id="p-app" hidden>
 <div class="pt-top"><span class="who" id="who"></span><span class="acts"><button type="button" class="btn2 sm" id="p-open"><span class="tr">Profilim</span><span class="en">My profile</span></button><button type="button" class="btn2 sm" id="logout"><span class="tr">Çıkış</span><span class="en">Sign out</span></button></span></div>
 <ol class="steps" id="steps" aria-label="Progress">
-<li data-n="1"><button type="button" class="st-b"><span class="st-c"></span><span class="st-l"><span class="tr">Bilgileriniz</span><span class="en">Your details</span></span><span class="st-s"><span class="tr">CV ve profil</span><span class="en">CV and profile</span></span></button></li>
-<li data-n="2"><button type="button" class="st-b"><span class="st-c"></span><span class="st-l"><span class="tr">Tercihleriniz</span><span class="en">Preferences</span></span><span class="st-s"><span class="tr">Aradığınız rol</span><span class="en">The role you seek</span></span></button></li>
-<li data-n="3"><button type="button" class="st-b"><span class="st-c"></span><span class="st-l"><span class="tr">İlanlar</span><span class="en">Roles</span></span><span class="st-s"><span class="tr">Size uygun olanlar</span><span class="en">Suited to you</span></span></button></li>
+<li data-n="1"><button type="button" class="st-b"><span class="st-c"></span><span class="st-l"><span class="tr">Bilgileriniz</span><span class="en">Your details</span></span></button></li>
+<li data-n="2"><button type="button" class="st-b"><span class="st-c"></span><span class="st-l"><span class="tr">Tercihleriniz</span><span class="en">Preferences</span></span></button></li>
+<li data-n="3"><button type="button" class="st-b"><span class="st-c"></span><span class="st-l"><span class="tr">İlanlar</span><span class="en">Roles</span></span></button></li>
 </ol>
 
 <section class="pp" id="s1" hidden aria-labelledby="h1s">
 <h2 id="h1s"><span class="tr">Bilgileriniz</span><span class="en">Your details</span></h2>
-<p class="lead"><span class="tr">CV'nizi yükleyin, temel bilgileri sizin için okuyup dolduralım. Siz kontrol edip düzeltirsiniz.</span><span class="en">Upload your CV and we will read the key details for you. You review and correct them.</span></p>
+<p class="lead"><span class="tr">CV'nizi yükleyin, bilgileri sizin için dolduralım.</span><span class="en">Upload your CV and we will fill in your details.</span></p>
 <div class="dz" id="dz">
 <div id="dz-idle"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
 <h3><span class="tr">CV'nizi yükleyin</span><span class="en">Upload your CV</span></h3>
@@ -261,16 +270,17 @@ details.acct .in{padding-top:18px}
 <h3><span class="tr">CV'niz okunuyor…</span><span class="en">Reading your CV…</span></h3><p><span class="tr">Bu birkaç saniye sürer.</span><span class="en">This takes a few seconds.</span></p><div class="dzbar"><i></i></div></div>
 </div>
 <input type="file" id="dz-file" accept=".pdf,.doc,.docx" hidden>
-<div class="chip-file" id="cvbar" hidden><div class="fn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><span id="cvname"></span><small id="cvdate"></small></div></div><button type="button" class="btn2" id="cv-change"><span class="tr">CV'yi değiştir</span><span class="en">Replace CV</span></button></div>
-<label class="ck" id="ckrow"><input type="checkbox" id="consent"><span><span class="tr">Kişisel verilerimin ve CV'min aday havuzunda işlenmesine; ayrıca CV'min ve iletişim bilgilerimin (ad, e-posta, telefon) uygun işverenler ve müşterilerle Nora Information Technologies aracılığıyla paylaşılmasına, ayrıca profil özetimin (ad ve iletişim bilgisi olmadan) yapay zekâ analizi için yurt dışındaki bir yapay zekâ hizmet sağlayıcısına aktarılmasına açık rıza veriyorum. Bu rızayı profil sayfamdan istediğim zaman kaldırabilirim. <a href="privacy.html#cv-havuzu">Aydınlatma metni</a></span><span class="en">I consent to my personal data and CV being processed in the candidate pool, and to my CV and contact details (name, email, phone) being shared with suitable employers and clients through Nora Information Technologies, and to my profile summary (without name or contact details) being sent to an AI service provider abroad for AI analysis. I can withdraw this consent at any time from my profile page. <a href="privacy.html#cv-havuzu">Privacy notice</a></span></span></label>
+<div class="chip-file" id="cvbar" hidden><div class="fn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><div><a id="cvname" href="#" title="CV" style="color:inherit;text-decoration:underline;cursor:pointer"></a><small id="cvdate"></small></div></div><button type="button" class="btn2" id="cv-change"><span class="tr">CV'yi değiştir</span><span class="en">Replace CV</span></button></div>
+<label class="ck" id="ckrow"><input type="checkbox" id="consent"><span><span class="tr">Kişisel verilerimin ve CV'min aday havuzunda işlenmesine; CV'min Nora tarafından onaylanmış işverenlerle paylaşılmasına; adım, e-posta ve telefonumun ise yalnızca Nora'nın seçtiği onaylı işverenlere açılmasına; CV'min ve profil bilgilerimin okunup analiz edilmesi için yurt dışındaki bir yapay zekâ hizmet sağlayıcısına aktarılmasına açık rıza veriyorum. Rızamı profil sayfamdan istediğim zaman kaldırabilirim. <a href="privacy.html#cv-havuzu">Aydınlatma metni</a></span><span class="en">I consent to my data and CV being processed in the candidate pool; to my CV being shared with employers approved by Nora, and to my name, email and phone being disclosed only to approved employers selected by Nora; and to my CV and profile details being sent to an AI service provider abroad to be read and analysed. I can withdraw consent at any time from my profile page. <a href="privacy.html#cv-havuzu">Privacy notice</a></span></span></label>
 <p class="msg" id="m-up" role="status" aria-live="polite"></p>
 <div id="pf" hidden>
-<div class="note-ok" id="note" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span id="note-t"></span></div>
+<div class="note-ok" id="note" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><div><b class="note-h"><span class="tr">Bilgilerinizi kontrol edin</span><span class="en">Please check your information</span></b><span id="note-t"></span></div></div>
 <form id="f-prof" novalidate>
 <div class="g2">
 <label class="f" data-k="full_name"><span class="lb"><span><span class="tr">Ad soyad</span><span class="en">Full name</span></span><em class="ab" hidden><span class="tr">CV'den</span><span class="en">From CV</span></em></span><input type="text" name="full_name" maxlength="120" autocomplete="name"></label>
 <label class="f"><span class="lb"><span><span class="tr">E-posta</span><span class="en">Email</span></span></span><input type="email" name="email" readonly></label>
 <label class="f" data-k="phone"><span class="lb"><span><span class="tr">Telefon</span><span class="en">Phone</span></span><em class="ab" hidden><span class="tr">CV'den</span><span class="en">From CV</span></em></span><input type="text" name="phone" maxlength="40" autocomplete="tel"></label>
+<label class="f full" data-k="linkedin_url"><span class="lb"><span><span class="tr">LinkedIn profiliniz</span><span class="en">Your LinkedIn profile</span></span></span><input type="url" name="linkedin_url" maxlength="200" required placeholder="https://www.linkedin.com/in/..."></label>
 <label class="f" data-k="country"><span class="lb"><span><span class="tr">Ülke</span><span class="en">Country</span></span><em class="ab" hidden><span class="tr">CV'den</span><span class="en">From CV</span></em></span><input type="text" name="country" maxlength="80" autocomplete="country-name"></label>
 <label class="f" data-k="headline"><span class="lb"><span><span class="tr">Güncel unvan</span><span class="en">Current title</span></span><em class="ab" hidden><span class="tr">CV'den</span><span class="en">From CV</span></em></span><input type="text" name="headline" maxlength="120" placeholder="SAP FI/CO Consultant"></label>
 <label class="f" data-k="years_experience"><span class="lb"><span><span class="tr">Deneyim (yıl)</span><span class="en">Experience (years)</span></span><em class="ab" hidden><span class="tr">CV'den</span><span class="en">From CV</span></em></span><input type="number" name="years_experience" min="0" max="60" inputmode="numeric"><p class="hint"><span class="tr">İş tarihlerinizden hesaplanır; staj ve eğitim sayılmaz. Gerekirse düzeltin.</span><span class="en">Calculated from your job dates; internships and education are not counted. Correct it if needed.</span></p></label>
@@ -283,42 +293,40 @@ details.acct .in{padding-top:18px}
 
 <section class="pp" id="s2" hidden aria-labelledby="h2s">
 <h2 id="h2s"><span class="tr">Tercihleriniz</span><span class="en">Your preferences</span></h2>
-<p class="lead"><span class="tr">Aradığınız rolün özelliklerini seçin; size yalnızca uygun ilanları gösterelim.</span><span class="en">Choose the features of the role you are looking for so we only show what fits.</span></p>
 <form id="f-pref" novalidate>
-<fieldset class="q"><legend><span class="tr">Çalışma şekli</span><span class="en">Engagement type</span></legend><div class="chs">
-<label class="ch"><input type="radio" name="kind" value="contract"><span><span class="tr">Sözleşmeli</span><span class="en">Contract</span></span></label>
-<label class="ch"><input type="radio" name="kind" value="permanent"><span><span class="tr">Kadrolu</span><span class="en">Permanent employee</span></span></label>
-<label class="ch"><input type="radio" name="kind" value="any"><span><span class="tr">Fark etmez</span><span class="en">Either</span></span></label></div></fieldset>
-<fieldset class="q"><legend><span class="tr">Çalışma modeli</span><span class="en">Work model</span></legend><div class="chs">
+<div class="q" role="group"><div class="qt"><span class="tr">Çalışma türü</span><span class="en">Employment type</span></div><div class="chs">
+<label class="ch"><input type="checkbox" name="kind" value="contract"><span><span class="tr">Sözleşmeli</span><span class="en">Contract</span></span></label>
+<label class="ch"><input type="checkbox" name="kind" value="permanent"><span><span class="tr">Kadrolu</span><span class="en">Permanent employee</span></span></label></div></div>
+<div class="q" role="group"><div class="qt"><span class="tr">Çalışma şekli</span><span class="en">Work mode</span></div><div class="chs">
 <label class="ch"><input type="checkbox" name="work" value="remote"><span><span class="tr">Uzaktan</span><span class="en">Remote</span></span></label>
 <label class="ch"><input type="checkbox" name="work" value="hybrid"><span><span class="tr">Hibrit</span><span class="en">Hybrid</span></span></label>
-<label class="ch"><input type="checkbox" name="work" value="onsite"><span><span class="tr">Ofiste</span><span class="en">On-site</span></span></label></div></fieldset>
-<fieldset class="q"><legend><span class="tr">Müsaitlik</span><span class="en">Availability</span></legend><div class="chs">
+<label class="ch"><input type="checkbox" name="work" value="onsite"><span><span class="tr">Ofiste</span><span class="en">On-site</span></span></label></div></div>
+<div class="q" role="group"><div class="qt"><span class="tr">Müsaitlik</span><span class="en">Availability</span></div><div class="chs">
 <label class="ch"><input type="radio" name="availability" value="now"><span><span class="tr">Hemen</span><span class="en">Immediately</span></span></label>
 <label class="ch"><input type="radio" name="availability" value="1m"><span><span class="tr">1 ay içinde</span><span class="en">Within 1 month</span></span></label>
 <label class="ch"><input type="radio" name="availability" value="3m"><span><span class="tr">2–3 ay içinde</span><span class="en">Within 2–3 months</span></span></label>
-<label class="ch"><input type="radio" name="availability" value="later"><span><span class="tr">Daha sonra</span><span class="en">Later</span></span></label></div></fieldset>
-<fieldset class="q"><legend><span class="tr">Çalışmak istediğiniz ülkeler</span><span class="en">Countries you would work in</span></legend><div class="chs" id="ctry"></div></fieldset>
-<div id="rate-box" hidden class="q"><label class="f" style="margin:0"><span class="lb"><span id="rate-lb"></span></span>
+<label class="ch"><input type="radio" name="availability" value="later"><span><span class="tr">Daha sonra</span><span class="en">Later</span></span></label></div></div>
+<div class="q" role="group"><div class="qt"><span class="tr">Çalışmak istediğiniz ülkeler</span><span class="en">Countries you would work in</span></div><div class="chs" id="ctry"></div></div>
+<div id="rate-box" hidden class="q rb"><label class="f" style="margin:0"><span class="lb"><span id="rate-lb"></span></span>
 <span class="rate"><input type="number" name="rate_amount" min="0" step="any" inputmode="decimal" placeholder="0"><select name="rate_cur" aria-label="Currency"><option value="EUR">EUR €</option><option value="USD">USD $</option><option value="TRY">TRY ₺</option><option value="GBP">GBP £</option></select></span></label>
-<p class="hint"><span class="tr">İsteğe bağlı. Yalnızca eşleştirme için kullanılır, müşteriyle onayınız olmadan paylaşılmaz.</span><span class="en">Optional. Used only for matching and never shared with a client without your consent.</span></p></div>
-<fieldset class="q"><legend><span class="tr">Dil bilgisi</span><span class="en">Languages</span></legend><div id="langs"></div>
-<button type="button" class="btn2 sm" id="lang-add"><span class="tr">+ Dil ekle</span><span class="en">+ Add language</span></button></fieldset>
-<fieldset class="q"><legend><span class="tr">Yurt içi seyahat edebilir misiniz?</span><span class="en">Can you travel within your country?</span></legend><div class="chs">
+<p class="hint"><span class="tr">İsteğe bağlı; yalnızca eşleştirmede kullanılır.</span><span class="en">Optional; used for matching only.</span></p></div>
+<div class="q" role="group"><div class="qt"><span class="tr">Dil bilgisi</span><span class="en">Languages</span></div><div id="langs"></div>
+<button type="button" class="btn2 sm" id="lang-add" style="margin-bottom:1px"><span class="tr">+ Dil ekle</span><span class="en">+ Add language</span></button></div>
+<div class="q tv" role="group"><div class="qt"><span class="tr">Yurt içi seyahat edebilir misiniz?</span><span class="en">Can you travel within your country?</span></div><div class="chs">
 <label class="ch"><input type="radio" name="tdom" value="yes"><span><span class="tr">Evet</span><span class="en">Yes</span></span></label>
 <label class="ch"><input type="radio" name="tdom" value="no"><span><span class="tr">Hayır</span><span class="en">No</span></span></label>
 <span class="tf" id="tf-dom" hidden><em><span class="tr">Ne sıklıkla?</span><span class="en">How often?</span></em>
 <label class="ch"><input type="radio" name="tfdom" value="week_days"><span><span class="tr">Haftada birkaç gün</span><span class="en">A few days a week</span></span></label>
 <label class="ch"><input type="radio" name="tfdom" value="month_days"><span><span class="tr">Ayda birkaç gün</span><span class="en">A few days a month</span></span></label>
-<label class="ch"><input type="radio" name="tfdom" value="urgent"><span><span class="tr">Yalnızca acil durumlarda</span><span class="en">Only in urgent cases</span></span></label></span></div></fieldset>
-<fieldset class="q"><legend><span class="tr">Yurt dışı seyahat edebilir misiniz?</span><span class="en">Can you travel abroad?</span></legend><div class="chs">
+<label class="ch"><input type="radio" name="tfdom" value="urgent"><span><span class="tr">Yalnızca acil durumlarda</span><span class="en">Only in urgent cases</span></span></label></span></div></div>
+<div class="q tv" role="group"><div class="qt"><span class="tr">Yurt dışı seyahat edebilir misiniz?</span><span class="en">Can you travel abroad?</span></div><div class="chs">
 <label class="ch"><input type="radio" name="tint" value="yes"><span><span class="tr">Evet</span><span class="en">Yes</span></span></label>
 <label class="ch"><input type="radio" name="tint" value="no"><span><span class="tr">Hayır</span><span class="en">No</span></span></label>
 <span class="tf" id="tf-int" hidden><em><span class="tr">Ne sıklıkla?</span><span class="en">How often?</span></em>
 <label class="ch"><input type="radio" name="tfint" value="week_days"><span><span class="tr">Haftada birkaç gün</span><span class="en">A few days a week</span></span></label>
 <label class="ch"><input type="radio" name="tfint" value="month_days"><span><span class="tr">Ayda birkaç gün</span><span class="en">A few days a month</span></span></label>
-<label class="ch"><input type="radio" name="tfint" value="urgent"><span><span class="tr">Yalnızca acil durumlarda</span><span class="en">Only in urgent cases</span></span></label></span></div></fieldset>
-<label class="f"><span class="lb"><span><span class="tr">İlgilendiğiniz alanlar ve roller</span><span class="en">Areas and roles of interest</span></span></span><input type="text" name="focus" maxlength="300" placeholder="SAP FI/CO, S/4HANA geçişi, proje yönetimi"></label>
+<label class="ch"><input type="radio" name="tfint" value="urgent"><span><span class="tr">Yalnızca acil durumlarda</span><span class="en">Only in urgent cases</span></span></label></span></div></div>
+<label class="f"><span class="lb"><span><span class="tr">İlgilendiğiniz alanlar ve roller</span><span class="en">Areas and roles of interest</span></span></span><input type="text" name="focus" maxlength="300" data-ph-tr="SAP FI/CO, S/4HANA geçişi, proje yönetimi" data-ph-en="SAP FI/CO, S/4HANA migration, project management" placeholder="SAP FI/CO, S/4HANA geçişi, proje yönetimi"></label>
 <div class="row-a"><button type="button" class="btn2" id="back2"><span class="tr">Geri</span><span class="en">Back</span></button><button class="btn" type="submit"><span class="tr">Kaydet ve ilanları gör</span><span class="en">Save and see roles</span></button></div>
 <p class="msg" id="m-pref" role="status" aria-live="polite"></p>
 </form>
@@ -326,25 +334,24 @@ details.acct .in{padding-top:18px}
 
 <section class="pp" id="s3" hidden aria-labelledby="h3s">
 <h2 id="h3s"><span class="tr">Size uygun ilanlar</span><span class="en">Roles suited to you</span></h2>
-<p class="lead"><span class="tr">İlgi bildirmeniz profilinizi müşteriyle paylaştığımız anlamına gelmez; paylaşmadan önce sizden ayrıca açık onay isteriz.</span><span class="en">Showing interest does not mean we share your profile with a client; we ask for your separate explicit consent first.</span></p>
-<div class="sum" id="sum" hidden><span id="sum-t"></span><a id="sum-e"><span class="tr">Tercihleri düzenle</span><span class="en">Edit preferences</span></a></div>
-<div class="note-ok" id="reconsent" hidden><span><span class="tr">Rıza metnimiz güncellendi: CV'niz ve iletişim bilgileriniz uygun işverenlerle Nora aracılığıyla paylaşılabilir. Güncel metni kabul etmezseniz işverenler sizi göremez.</span><span class="en">Our consent text has been updated: your CV and contact details may be shared with suitable employers through Nora. Unless you accept it, employers cannot see you.</span> <a href="privacy.html#cv-havuzu"><span class="tr">Aydınlatma metni</span><span class="en">Privacy notice</span></a></span><button type="button" class="btn2" id="reconsent-go"><span class="tr">Kabul ediyorum</span><span class="en">I accept</span></button></div>
-<div id="creq" hidden><h3 style="margin:0 0 8px;font-size:20px"><span class="tr">İşveren iletişim istekleri</span><span class="en">Employer contact requests</span></h3><p class="ph"><span class="tr">Kabul ederseniz Outsourcing ekibi sizi işverenle buluşturur; bilgileriniz size sorulmadan doğrudan işverene verilmez.</span><span class="en">If you accept, the Outsourcing team introduces you to the employer; your details are not handed directly to the employer.</span></p><div id="creq-l"></div><p class="msg" id="m-creq" role="status" aria-live="polite"></p></div>
+<div class="sumw" id="sum" hidden><div class="sum"><a class="sum-cv" id="sum-cv" hidden title="CV"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span id="sum-cvn"></span></a><span id="sum-t"></span><button type="button" class="btn2 sm" id="jcareer"><span class="tr">Kariyer önerisi</span><span class="en">Career suggestions</span><span class="ai-n" data-m="career" data-j=""></span></button></div></div>
+<div class="note-ok" id="reconsent" hidden><span><span class="tr">Rıza metni güncellendi: onaylı işverenler sizi önce ad/iletişim olmadan görür; ad ve iletişim bilgileriniz yalnızca Nora'nın seçtiği onaylı işverenlere açılır. Kabul etmezseniz işverenler sizi göremez.</span><span class="en">Consent text updated: approved employers first see you without name/contact; your name and contact details are disclosed only to approved employers selected by Nora. Without acceptance, employers cannot see you.</span> <a href="privacy.html#cv-havuzu"><span class="tr">Aydınlatma metni</span><span class="en">Privacy notice</span></a></span><button type="button" class="btn2" id="reconsent-go"><span class="tr">Kabul ediyorum</span><span class="en">I accept</span></button></div>
 <div class="jsearch"><h3 style="margin:0 0 6px;font-size:20px"><span class="tr">İlan ara</span><span class="en">Search roles</span></h3>
-<p class="ph"><span class="tr">Her gün güncellenen ilan havuzunda profilinize ve tercihlerinize göre arar; her ilan için güçlü ve eksik yönlerinizi gösterir. Arama ücretsizdir. Yapay zekâ analizi, ön yazı ve CV önerisi günde 5 kullanım hakkıyla sunulur.</span><span class="en">Searches a daily-updated pool of roles based on your profile and preferences, and shows your strengths and gaps for each. Search is free. AI analysis, cover letters and CV suggestions are available with 5 uses per day.</span></p>
-<div class="jrow"><input id="jq" maxlength="80" aria-label="Search" placeholder="Boş bırakırsanız profilinizden aranır / Leave empty to use your profile"><button type="button" class="btn" id="jgo"><span class="tr">Ara</span><span class="en">Search</span></button><button type="button" class="btn2" id="jcareer"><span class="tr">Kariyer önerisi</span><span class="en">Career suggestions</span></button></div><div class="aiout" id="aicareer" hidden></div>
+
+<div class="jrow"><input id="jq" maxlength="80" aria-label="Search" data-ph-tr="Boş bırakırsanız profilinizden aranır" data-ph-en="Leave empty to search from your profile" placeholder="Boş bırakırsanız profilinizden aranır"><button type="button" class="btn sm" id="jgo"><span class="tr">Ara</span><span class="en">Search</span></button></div><div class="aiout" id="aicareer" hidden></div><div class="prem" id="prem" hidden><span class="pb"><span class="tr">Yakında</span><span class="en">Coming soon</span></span><b><span class="tr">Bugünkü arama hakkınız doldu</span><span class="en">You have used today’s searches</span></b><p><span class="tr">Yarın yeniden 3 hakkınız olur. Sınırsız kullanım için Premium paket çok yakında burada.</span><span class="en">You get 3 more tomorrow. Unlimited use: the Premium plan is coming soon.</span></p></div>
+<div class="mf" id="mf" hidden><div class="mf-h"><span class="mf-t"><span class="tr">Uyum aralığı</span><span class="en">Match range</span></span><span class="mf-v" id="mf-v"></span></div><div class="rng"><div class="rng-tr"></div><div class="rng-fill" id="rng-fill"></div><input type="range" id="mf-min" min="0" max="100" step="5" value="0" aria-label="Min"><input type="range" id="mf-max" min="0" max="100" step="5" value="100" aria-label="Max"></div><div class="mf-n" id="mf-n"></div></div>
 <p class="msg" id="m-js" role="status" aria-live="polite"></p><div id="jres"></div></div>
 <div id="roles"></div><p class="msg" id="m-roles" role="status" aria-live="polite"></p>
-<div id="s-q" hidden><h2 style="font-size:22px;margin:26px 0 6px"><span class="tr">Sorularımız</span><span class="en">Our questions</span></h2><p class="ph"><span class="tr">Sizi doğru fırsatlarla eşleştirmemize yardımcı olur.</span><span class="en">These help us match you with the right opportunities.</span></p><div id="qs"></div></div>
+<div id="s-q" hidden><h2 style="font-size:22px;margin:26px 0 6px"><span class="tr">Sorularımız</span><span class="en">Our questions</span></h2><div id="qs"></div></div>
 </section>
 
 <section class="pp" id="s4" hidden aria-labelledby="h4s">
-<div class="ptitle"><button type="button" class="ic-back" id="p-back" aria-label="Geri / Back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></button><h2 id="h4s"><span class="tr">Profilim</span><span class="en">My profile</span></h2></div>
+<div class="ptitle"><button type="button" class="ic-back" id="p-back" data-al-tr="Geri" data-al-en="Back" aria-label="Geri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></button><h2 id="h4s"><span class="tr">Profilim</span><span class="en">My profile</span></h2></div>
 <div class="pcard"><div class="ph-t"><h3><span class="tr">Bilgilerim</span><span class="en">My details</span></h3><button type="button" class="btn2 sm" data-go="1"><span class="tr">Düzenle</span><span class="en">Edit</span></button></div><div id="pv-1" class="pv"></div></div>
 <div class="pcard"><div class="ph-t"><h3><span class="tr">Tercihlerim</span><span class="en">My preferences</span></h3><button type="button" class="btn2 sm" data-go="2"><span class="tr">Düzenle</span><span class="en">Edit</span></button></div><div id="pv-2" class="pv"></div></div>
 <div class="pcard"><div class="ph-t"><h3><span class="tr">CV'm</span><span class="en">My CV</span></h3><button type="button" class="btn2 sm" id="p-cv"><span class="tr">CV'yi değiştir</span><span class="en">Replace CV</span></button></div><div id="pv-cv" class="pv"></div></div>
 <div class="pcard"><div class="ph-t"><h3><span class="tr">İzin ve verilerim</span><span class="en">Consent and my data</span></h3></div>
-<label class="ck" style="margin:0 0 10px"><input type="checkbox" id="pconsent" checked><span><span class="tr">Kişisel verilerimin ve CV'min aday havuzunda işlenmesine; ayrıca CV'min ve iletişim bilgilerimin (ad, e-posta, telefon) uygun işverenler ve müşterilerle Nora Information Technologies aracılığıyla paylaşılmasına, ayrıca profil özetimin (ad ve iletişim bilgisi olmadan) yapay zekâ analizi için yurt dışındaki bir yapay zekâ hizmet sağlayıcısına aktarılmasına açık rıza veriyorum. <a href="privacy.html#cv-havuzu">Aydınlatma metni</a></span><span class="en">I consent to my personal data and CV being processed in the candidate pool, and to my CV and contact details (name, email, phone) being shared with suitable employers and clients through Nora Information Technologies, and to my profile summary (without name or contact details) being sent to an AI service provider abroad for AI analysis. <a href="privacy.html#cv-havuzu">Privacy notice</a></span></span></label>
+<label class="ck" style="margin:0 0 10px"><input type="checkbox" id="pconsent" checked><span><span class="tr">Kişisel verilerimin ve CV'min aday havuzunda işlenmesine; CV'min Nora tarafından onaylanmış işverenlerle paylaşılmasına; adım, e-posta ve telefonumun ise yalnızca Nora'nın seçtiği onaylı işverenlere açılmasına; CV'min ve profil bilgilerimin okunup analiz edilmesi için yurt dışındaki bir yapay zekâ hizmet sağlayıcısına aktarılmasına açık rıza veriyorum. Rızamı profil sayfamdan istediğim zaman kaldırabilirim. <a href="privacy.html#cv-havuzu">Aydınlatma metni</a></span><span class="en">I consent to my data and CV being processed in the candidate pool; to my CV being shared with employers approved by Nora, and to my name, email and phone being disclosed only to approved employers selected by Nora; and to my CV and profile details being sent to an AI service provider abroad to be read and analysed. I can withdraw consent at any time from my profile page. <a href="privacy.html#cv-havuzu">Privacy notice</a></span></span></label>
 <p class="hint" style="margin:0 0 14px"><span class="tr">Kutucuğu kaldırırsanız profiliniz, CV'niz ve tüm verileriniz kalıcı olarak silinir. Rızanız olduğu sürece verileriniz kullanılabilir.</span><span class="en">If you untick the box, your profile, CV and all data are permanently deleted. Your data may be used for as long as you consent.</span></p>
 <div id="delbox" hidden class="acts warn"><span class="ph" style="margin:0"><span class="tr">Rızanızı kaldırıp verilerinizi silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</span><span class="en">Withdraw consent and delete your data? This cannot be undone.</span></span><button type="button" class="btn3" id="delyes"><span class="tr">Evet, rızamı kaldır ve sil</span><span class="en">Yes, withdraw and delete</span></button><button type="button" class="btn2" id="delno"><span class="tr">Vazgeç</span><span class="en">Cancel</span></button></div>
 <div class="acts" style="margin-top:6px"><button type="button" class="btn2" id="export"><span class="tr">Verilerimi indir</span><span class="en">Download my data</span></button></div>
@@ -367,6 +374,7 @@ details.acct .in{padding-top:18px}
  function set(v,save){d.setAttribute('lang',v);
   [].forEach.call(document.querySelectorAll('.tg button'),function(x){x.setAttribute('aria-pressed',x.getAttribute('data-l')===v)});
   var t=document.documentElement.getAttribute('data-t-'+v);if(t)document.title=t;
+  [].forEach.call(document.querySelectorAll('[data-ph-'+v+']'),function(x){x.setAttribute('placeholder',x.getAttribute('data-ph-'+v))});[].forEach.call(document.querySelectorAll('[data-al-'+v+']'),function(x){x.setAttribute('aria-label',x.getAttribute('data-al-'+v))});
   if(save){try{localStorage.setItem(K,v)}catch(e){}}}
  set(l,false);
  [].forEach.call(document.querySelectorAll('.tg button'),function(x){x.addEventListener('click',function(){set(x.getAttribute('data-l'),true);if(cand)renderDyn()})});
@@ -378,6 +386,7 @@ details.acct .in{padding-top:18px}
  function b(tr,en){return '<span class="tr">'+esc(tr)+'</span><span class="en">'+esc(en)+'</span>'}
  var T={
   invalid_fields:['Lütfen ad soyad alanını doldurun.','Please fill in your full name.'],
+  invalid_linkedin:['LinkedIn adresinizi linkedin.com/in/... biçiminde girin.','Please enter your LinkedIn address as linkedin.com/in/...'],
   rate_limited:['Çok fazla deneme yapıldı. Lütfen daha sonra tekrar deneyin.','Too many attempts. Please try again later.'],
   network:['Bağlantı hatası. Lütfen tekrar deneyin.','Connection error. Please try again.'],
   generic:['Bir hata oluştu. Lütfen tekrar deneyin.','Something went wrong. Please try again.'],
@@ -393,7 +402,7 @@ details.acct .in{padding-top:18px}
   save_failed:['Kaydedilemedi. Lütfen daha sonra tekrar deneyin.','Could not save. Please try again later.'],
   lang_incomplete:['Lütfen her dil için konuşma, okuma ve yazma seviyesini seçin.','Please choose speaking, reading and writing levels for each language.'],
   travel_freq_required:['Seyahat edebiliyorsanız lütfen sıklığı seçin.','If you can travel, please choose how often.'],
-  choose_required:['Lütfen çalışma şekli ve müsaitlik seçin.','Please choose an engagement type and availability.'],
+  choose_required:['Çalışma türü ve müsaitlik seçin.','Choose employment type and availability.'],
   deleted:['Hesabınız ve verileriniz silindi.','Your account and data were deleted.'],
   delete_failed:['Silinemedi. Lütfen tekrar deneyin.','Could not delete. Please try again.']};
  function tx(k){var v=T[k]||T.generic;return v[L()]}
@@ -434,7 +443,7 @@ details.acct .in{padding-top:18px}
   $('dz').hidden=!!(cand&&cvInfo);
   $('ckrow').hidden=!!(cand&&cvInfo&&!pending&&!replacing);
   if(replacing){$('dz').hidden=false;$('ckrow').hidden=false}
-  if(step===3)loadRoles();
+  if(step===3){loadRoles();if(!autoS){autoS=true;setTimeout(loadStatus,50)}}
   if(step===4)renderProfile();
  }
  var cvInfo=null,replacing=false;
@@ -448,7 +457,7 @@ details.acct .in{padding-top:18px}
    if(x.status===401||x.status===403||(x.j&&x.j.message==='not_authenticated')){save(null);toLogin();return}
    if(!x.ok){$('p-load').hidden=true;$('p-app').hidden=false;say('m-up','generic');return}
    cand=(x.j&&x.j.candidate)||null;
-   $('who').textContent=cand?cand.email:jwtMail();
+   $('who').textContent='';
    $('p-load').hidden=true;$('p-app').hidden=false;
    if(!cand){step=1;render();return}
    fillProfile();fillPrefs();
@@ -456,16 +465,17 @@ details.acct .in{padding-top:18px}
     if(!keep){var f=flags();step=!f.p1?1:!f.p2?2:3}
     render();renderDyn();loadQuestions()})})
   .catch(function(){$('p-load').hidden=true;$('p-app').hidden=false;say('m-up','network')})}
+ function openCv(e){if(e)e.preventDefault();var w=window.open('','_blank');ensure().then(function(){return fetch(SB+'/functions/v1/cv-link',{method:'POST',headers:hdr()})}).then(function(r){return r.json()}).then(function(x){if(x.url&&w)w.location=x.url;else{if(w)w.close();say('m-up','generic')}}).catch(function(){if(w)w.close()})}
  function loadFiles(){return get('candidate_files?select=original_name,uploaded_at,is_current&order=uploaded_at.desc').then(function(x){
   var cur=x.ok&&(x.j||[]).filter(function(f){return f.is_current})[0];cvInfo=cur||null;
-  if(cur){$('cvname').textContent=cur.original_name;$('cvdate').textContent=dt(cur.uploaded_at)}})}
+  if(cur){$('cvname').textContent=cur.original_name;$('cvdate').textContent=dt(cur.uploaded_at);$('sum-cvn').textContent=cur.original_name;$('sum-cv').hidden=false}else{$('sum-cv').hidden=true}})}
 
  // ---- 1. adım: profil
  var FIELDS=['full_name','phone','country','headline','years_experience'];
  function markAuto(k,on){auto[k]=on;var w=document.querySelector('[data-k="'+k+'"]');if(!w)return;w.classList.toggle('auto',!!on);var a=w.querySelector('.ab');if(a)a.hidden=!on}
  function fillProfile(){
   var f=$('f-prof'),c=cand;
-  f.full_name.value=c.full_name||'';f.email.value=c.email||'';f.phone.value=c.phone||'';f.country.value=c.country||'';
+  f.full_name.value=c.full_name||'';f.email.value=c.email||'';f.linkedin_url.value=c.linkedin_url||'';f.phone.value=c.phone||'';f.country.value=c.country||'';
   f.headline.value=c.headline||'';f.years_experience.value=c.years_experience==null?'':c.years_experience;
   skills=(c.skills||[]).slice();renderTags()}
  FIELDS.forEach(function(k){$('f-prof')[k].addEventListener('input',function(){markAuto(k,false)})});
@@ -479,10 +489,11 @@ details.acct .in{padding-top:18px}
  $('tag-in').addEventListener('blur',addTag);
  $('f-prof').addEventListener('submit',function(e){e.preventDefault();addTag();var f=e.target,btn=f.querySelector('button[type=submit]');
   if(!f.full_name.value.trim()){say('m-prof','invalid_fields');return}
+  if(!/linkedin\.com\/in\/[^\/?#\s]+/i.test(f.linkedin_url.value)){say('m-prof','invalid_linkedin');f.linkedin_url.focus();return}
   var yrs=f.years_experience.value===''?null:Math.max(0,Math.min(60,parseInt(f.years_experience.value,10)||0));
   btn.disabled=true;
-  rpc('update_my_profile',{p_name:f.full_name.value,p_phone:f.phone.value,p_country:f.country.value,p_headline:f.headline.value,p_years:yrs,p_skills:skills}).then(function(x){
-   btn.disabled=false;if(!x.ok){say('m-prof','generic');return}
+  rpc('update_my_profile',{p_name:f.full_name.value,p_phone:f.phone.value,p_country:f.country.value,p_headline:f.headline.value,p_years:yrs,p_skills:skills,p_linkedin:f.linkedin_url.value}).then(function(x){
+   btn.disabled=false;if(!x.ok){say('m-prof',x.j&&x.j.message==='invalid_linkedin'?'invalid_linkedin':'generic');return}
    say('m-prof','');FIELDS.concat(['skills']).forEach(function(k){markAuto(k,false)});$('note').hidden=true;
    return load(true).then(function(){go(2)})}).catch(function(){btn.disabled=false;say('m-prof','network')})});
 
@@ -514,8 +525,9 @@ details.acct .in{padding-top:18px}
    if(wasNew){markAuto('skills',true);n++}
    else if(!skills.length){skills=p.skills.slice();renderTags();markAuto('skills',true);n++}}
   var nt=$('note'),t=$('note-t');nt.hidden=false;
-  t.innerHTML=n?b('CV’nizden '+n+' alanı okuduk. Lütfen kontrol edin, gerekirse düzeltin ve kaydedin.','We read '+n+' fields from your CV. Please review, correct if needed, and save.')
-   :b('CV’nizi aldık ancak bilgileri otomatik okuyamadık. Lütfen alanları doldurup kaydedin.','We received your CV but could not read the details automatically. Please fill in the fields and save.')}
+  var sub=b('Tüm iş bulma süreçleri bu bilgilerle ilerleyecektir. Bir hata varsa şimdi düzeltin.','All job-matching processes will proceed with this information. If anything is wrong, please correct it now.');
+  t.innerHTML=n?sub+'<br>'+b('CV’nizden '+n+' alanı okuduk.','We read '+n+' fields from your CV.')
+   :sub+'<br>'+b('CV’nizi aldık ancak bilgileri otomatik okuyamadık; lütfen alanları doldurup kaydedin.','We received your CV but could not read the details automatically; please fill in the fields and save.')}
  $('dz-btn').addEventListener('click',function(){$('dz-file').click()});
  $('cv-change').addEventListener('click',function(){replacing=true;render();$('dz-file').click()});
  $('dz-file').addEventListener('change',function(){var fl=this.files[0];this.value='';handleFile(fl)});
@@ -525,7 +537,7 @@ details.acct .in{padding-top:18px}
  $('dz').addEventListener('drop',function(e){var fl=e.dataTransfer&&e.dataTransfer.files[0];handleFile(fl)});
 
  // ---- 2. adım: tercihler
- var CTRY=[['TR','Türkiye','Türkiye'],['DE','Almanya','Germany'],['NL','Hollanda','Netherlands'],['GB','Birleşik Krallık','United Kingdom'],['CH','İsviçre','Switzerland'],['AT','Avusturya','Austria'],['FR','Fransa','France'],['BE','Belçika','Belgium'],['AE','BAE','UAE'],['SA','Suudi Arabistan','Saudi Arabia'],['US','ABD','USA'],['CA','Kanada','Canada'],['OTHER','Diğer','Other'],['ANY','Fark etmez','Anywhere']];
+ var CTRY=[['TR','Türkiye','Türkiye'],['DE','Almanya','Germany'],['NL','Hollanda','Netherlands'],['GB','Birleşik Krallık','United Kingdom'],['CH','İsviçre','Switzerland'],['AT','Avusturya','Austria'],['FR','Fransa','France'],['BE','Belçika','Belgium'],['OTHER','Diğer','Other'],['AE','BAE','UAE','h'],['SA','Suudi Arabistan','Saudi Arabia','h'],['US','ABD','USA','h'],['CA','Kanada','Canada','h'],['ANY','Fark etmez','Anywhere','h']];
  var LANG=[['tr','Türkçe','Turkish'],['en','İngilizce','English'],['de','Almanca','German'],['nl','Felemenkçe','Dutch'],['fr','Fransızca','French'],['ar','Arapça','Arabic'],['ru','Rusça','Russian'],['es','İspanyolca','Spanish'],['it','İtalyanca','Italian'],['other','Diğer','Other']];
  var LV=['A1','A2','B1','B2','C1','C2','N'];
  function lvn(v){return v==='N'?b('Anadil','Native'):esc(v)}
@@ -533,7 +545,7 @@ details.acct .in{padding-top:18px}
  var CUR={EUR:'€',USD:'$',TRY:'₺',GBP:'£'};
  function nm(list,code){var r=list.filter(function(x){return x[0]===code})[0];return r?b(r[1],r[2]):esc(code)}
   (function build(){
-  $('ctry').innerHTML=CTRY.map(function(c){return '<label class="ch"><input type="checkbox" name="countries" value="'+c[0]+'"><span>'+b(c[1],c[2])+'</span></label>'}).join('')})();
+  $('ctry').innerHTML=CTRY.filter(function(c){return c[3]!=='h'}).map(function(c){return '<label class="ch"><input type="checkbox" name="countries" value="'+c[0]+'"><span>'+b(c[1],c[2])+'</span></label>'}).join('')})();
  function lvOpts(sel){return '<option value="">'+(L()?'Level':'Seviye')+'</option>'+LV.map(function(v){return '<option value="'+v+'"'+(v===sel?' selected':'')+'>'+(v==='N'?(L()?'Native':'Anadil'):v)+'</option>'}).join('')}
  function addLang(d){d=d||{};var r=document.createElement('div');r.className='lrow';
   r.innerHTML='<label><span class="tr">Dil</span><span class="en">Language</span><select class="lg" aria-label="Language"><option value="">'+(L()?'Select':'Dil seçin')+'</option>'+LANG.map(function(l){return '<option value="'+l[0]+'"'+(l[0]===d.l?' selected':'')+'>'+(L()?l[2]:l[1])+'</option>'}).join('')+'</select></label>'
@@ -541,24 +553,31 @@ details.acct .in{padding-top:18px}
    +'<label><span class="tr">Okuma</span><span class="en">Reading</span><select class="rd">'+lvOpts(d.rd)+'</select></label>'
    +'<label><span class="tr">Yazma</span><span class="en">Writing</span><select class="wr">'+lvOpts(d.wr)+'</select></label>'
    +'<button type="button" class="rm" aria-label="Remove">×</button>';
-  r.querySelector('.rm').addEventListener('click',function(){r.remove();if(!$('langs').children.length)addLang()});
-  $('langs').appendChild(r)}
+  r.querySelector('.rm').addEventListener('click',function(){r.remove();if(!$('langs').children.length)addLang();else placeAdd()});
+  $('langs').appendChild(r);placeAdd()}
+ function placeAdd(){var rows=$('langs').children;if(rows.length)rows[rows.length-1].appendChild($('lang-add'))}
  $('lang-add').addEventListener('click',function(){addLang()});
  function langVals(){return [].map.call($('langs').querySelectorAll('.lrow'),function(r){return {l:r.querySelector('.lg').value,sp:r.querySelector('.sp').value,rd:r.querySelector('.rd').value,wr:r.querySelector('.wr').value}}).filter(function(x){return x.l||x.sp||x.rd||x.wr})}
- function syncRate(){var k=($('f-pref').querySelector('input[name=kind]:checked')||{}).value;$('rate-box').hidden=!k;
-  $('rate-lb').innerHTML=k==='contract'?b('Günlük ücret beklentiniz','Your expected daily rate'):b('Aylık ücret beklentiniz','Your expected monthly salary')}
+ function kinds(){return [].map.call($('f-pref').querySelectorAll('input[name=kind]:checked'),function(i){return i.value})}
+ function syncRate(){var ks=kinds();$('rate-box').hidden=!ks.length;
+  $('rate-lb').innerHTML=ks.length===2?b('Ücret beklentiniz (günlük / aylık)','Expected rate (daily / monthly)'):ks[0]==='contract'?b('Günlük ücret beklentiniz','Your expected daily rate'):b('Aylık ücret beklentiniz','Your expected monthly salary')}
 function syncTrv(){var f=$('f-pref'),d=f.querySelector('input[name=tdom]:checked'),t=f.querySelector('input[name=tint]:checked');$('tf-dom').hidden=!(d&&d.value==='yes');$('tf-int').hidden=!(t&&t.value==='yes')}
  $('f-pref').addEventListener('change',function(e){var t=e.target;
   if(t.name==='kind')syncRate();if(t.name==='tdom'||t.name==='tint')syncTrv();
   if(t.name==='countries'&&t.checked){var any=t.value==='ANY';[].forEach.call($('f-pref').querySelectorAll('input[name=countries]'),function(i){if(i!==t&&(any||i.value==='ANY'))i.checked=false})}});
+ function ekind(p){return p.emp_pref==='both'?'any':(p.emp_pref||p.kind)}
+ function erate(p){var k=ekind(p),r=k==='contract'?(p.rate_day||p.salary_month):(p.salary_month||p.rate_day);return r?{amount:r.amount,cur:r.cur,day:r===p.rate_day}:(p.rate_amount!=null?{amount:p.rate_amount,cur:p.rate_cur,day:p.rate_period==='day'}:null)}
+ var CEFR={native:'N',fluent:'C1',working:'B2',basic:'A2'};
+ function elangs(p){return (Array.isArray(p.langs)?p.langs:[]).map(function(x){if(x&&!x.sp&&x.lvl){var c=CEFR[x.lvl]||'B2';return {l:x.l,sp:c,rd:c,wr:c}}return x})}
  function fillPrefs(){
-  var p=cand.prefs||{},f=$('f-pref');
-  [].forEach.call(f.querySelectorAll('input[name=kind],input[name=availability]'),function(i){i.checked=p[i.name]===i.value});
-  [].forEach.call(f.querySelectorAll('input[name=work]'),function(i){i.checked=(p.work||[]).indexOf(i.value)>-1});
+  var p=cand.prefs||{},f=$('f-pref'),ek=ekind(p),er=erate(p);
+  [].forEach.call(f.querySelectorAll('input[name=kind]'),function(i){i.checked=ek==='any'||ek===i.value});
+  [].forEach.call(f.querySelectorAll('input[name=availability]'),function(i){i.checked=p.availability===i.value});
+  [].forEach.call(f.querySelectorAll('input[name=work]'),function(i){i.checked=(p.modes||p.work||[]).indexOf(i.value)>-1});
   var cs=Array.isArray(p.countries)?p.countries:[];
   [].forEach.call(f.querySelectorAll('input[name=countries]'),function(i){i.checked=cs.indexOf(i.value)>-1});
-  $('langs').innerHTML='';(Array.isArray(p.langs)&&p.langs.length?p.langs:[{}]).forEach(addLang);
-  f.rate_amount.value=p.rate_amount==null?'':p.rate_amount;f.rate_cur.value=p.rate_cur||'EUR';
+  $('langs').parentNode.appendChild($('lang-add'));$('langs').innerHTML='';(elangs(p).length?elangs(p):[{}]).forEach(addLang);
+  f.rate_amount.value=er?er.amount:'';f.rate_cur.value=(er&&er.cur)||'EUR';
   [].forEach.call(f.querySelectorAll('input[name=tdom]'),function(i){i.checked=p.travel_dom!=null&&(p.travel_dom?'yes':'no')===i.value});
   [].forEach.call(f.querySelectorAll('input[name=tint]'),function(i){i.checked=p.travel_int!=null&&(p.travel_int?'yes':'no')===i.value});
   [].forEach.call(f.querySelectorAll('input[name=tfdom]'),function(i){i.checked=p.travel_dom_freq===i.value});
@@ -566,7 +585,7 @@ function syncTrv(){var f=$('f-pref'),d=f.querySelector('input[name=tdom]:checked
   f.focus.value=p.focus||'';syncRate();syncTrv()}
  $('back2').addEventListener('click',function(){go(1)});
  $('f-pref').addEventListener('submit',function(e){e.preventDefault();var f=e.target,btn=f.querySelector('button[type=submit]');
-  var kind=(f.querySelector('input[name=kind]:checked')||{}).value,av=(f.querySelector('input[name=availability]:checked')||{}).value;
+  var ks=kinds(),kind=ks.length===2?'any':ks[0],av=(f.querySelector('input[name=availability]:checked')||{}).value;
   if(!kind||!av){say('m-pref','choose_required');return}
   function vals(n){return [].map.call(f.querySelectorAll('input[name='+n+']:checked'),function(i){return i.value})}
   var langs=langVals();
@@ -581,31 +600,26 @@ function syncTrv(){var f=$('f-pref'),d=f.querySelector('input[name=tdom]:checked
 
  // ---- 3. adım: ilanlar
  var KIND={permanent:['Kadrolu','Permanent employee'],contract:['Sözleşmeli','Contract'],any:['Fark etmez','Either']};
+ var KINDC={permanent:['Kadrolu','Permanent employee'],contract:['Sözleşmeli','Contract'],any:['Sözleşmeli · Kadrolu','Contract · Permanent']};
  var WORK={remote:['Uzaktan','Remote'],hybrid:['Hibrit','Hybrid'],onsite:['Ofiste','On-site']};
  var AV={now:['Hemen','Immediately'],'1m':['1 ay içinde','Within 1 month'],'3m':['2–3 ay içinde','Within 2–3 months'],later:['Daha sonra','Later']};
  function renderDyn(){
   var p=(cand&&cand.prefs)||{};if(!p.done_at){$('sum').hidden=true;return}
   var parts=[];
-  if(KIND[p.kind])parts.push(b(KIND[p.kind][0],KIND[p.kind][1]));
-  (p.work||[]).forEach(function(w){if(WORK[w])parts.push(b(WORK[w][0],WORK[w][1]))});
+  var ek=ekind(p);if(KINDC[ek])parts.push(b(KINDC[ek][0],KINDC[ek][1]));
+  (p.modes||p.work||[]).forEach(function(w){if(WORK[w])parts.push(b(WORK[w][0],WORK[w][1]))});
   if(Array.isArray(p.countries)&&p.countries.length)parts.push(p.countries.map(function(c){return nm(CTRY,c)}).join(', '));
   if(AV[p.availability])parts.push(b(AV[p.availability][0],AV[p.availability][1]));
-  $('sum-t').innerHTML='<strong>'+b('Tercihleriniz','Your preferences')+':</strong> '+parts.join(' · ');$('sum').hidden=false}
- $('sum-e').addEventListener('click',function(){go(2)});
+  $('sum-t').innerHTML='<a id="sum-e" role="button" tabindex="0"><strong>'+b('Tercihleriniz','Your preferences')+':</strong></a> '+parts.join(' · ');$('sum').hidden=false}
+ $('sum-t').addEventListener('click',function(e){if(e.target.closest('#sum-e'))go(2)});$('sum-cv').addEventListener('click',openCv);$('cvname').addEventListener('click',openCv);
  var EMPTY='<div class="empty"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><h3>'+b('Şu an size önerilen ilan yok','No roles suggested right now')+'</h3><p>'+b('Bilgilerinizi ve tercihlerinizi aldık. Size uygun bir ilan çıktığında burada görünecek.','We have your details and preferences. When a suitable role appears, it will show up here.')+'</p></div>';
- function loadCreq(){
-  if(cand&&cand.consent_version!=='2026-11-v4')$('reconsent').hidden=false;else $('reconsent').hidden=true;
-  rpc('my_contact_requests').then(function(x){var r=(x.ok&&x.j)||[];$('creq').hidden=!r.length;
-   $('creq-l').innerHTML=r.map(function(c){var act=c.status==='pending'?'<button type="button" class="btn2" data-q="'+esc(c.id)+'" data-a="1">'+b('Kabul et','Accept')+'</button><button type="button" class="btn2" data-q="'+esc(c.id)+'" data-a="0">'+b('Reddet','Decline')+'</button>':'<span class="st">'+(c.status==='accepted'?b('Kabul ettiniz ✓','Accepted ✓'):b('Reddettiniz','Declined'))+'</span>';
-    return '<div class="jb"><h4>'+esc(c.company)+'</h4><p class="meta">'+(c.job?esc(c.job)+' · ':'')+dt(c.created_at)+'</p>'+(c.message?'<p>'+esc(c.message)+'</p>':'')+'<div class="acts">'+act+'</div></div>'}).join('')})}
- $('creq-l').addEventListener('click',function(e){var t=e.target.closest('button[data-q]');if(!t)return;t.disabled=true;
-  rpc('respond_contact_request',{p_id:t.getAttribute('data-q'),p_accept:t.getAttribute('data-a')==='1'}).then(function(x){if(x.ok)loadCreq();else{t.disabled=false;say('m-creq','generic')}})});
- $('reconsent-go').addEventListener('click',function(){rpc('accept_new_consent').then(function(x){if(x.ok){cand.consent_version='2026-11-v4';loadCreq()}})});
+ function loadCreq(){$('reconsent').hidden=!(cand&&cand.consent_version!=='2026-12-v6')}
+ $('reconsent-go').addEventListener('click',function(){rpc('accept_new_consent').then(function(x){if(x.ok){cand.consent_version='2026-12-v6';loadCreq()}})});
  function loadRoles(){loadCreq();
   get('matches?select=status,created_at,roles(id,title,kind,country,remote,duration,skills,status)&order=created_at.desc').then(function(x){
    var box=$('roles');if(!x.ok){box.innerHTML='';say('m-roles','generic');return}
    var rows=(x.j||[]).filter(function(m){return m.roles});
-   if(!rows.length){box.innerHTML=EMPTY;return}
+   if(!rows.length){box.innerHTML='';return}
    box.innerHTML=rows.map(function(m){var r=m.roles,k=KIND[r.kind]||['',''];
     var meta=[];if(k[0])meta.push(b(k[0],k[1]));if(r.country)meta.push(esc(r.country));
     if(r.remote===true)meta.push(b('Uzaktan','Remote'));else if(r.remote===false)meta.push(b('Yerinde','On-site'));
@@ -619,34 +633,141 @@ function syncTrv(){var f=$('f-pref'),d=f.querySelector('input[name=tdom]:checked
      if(st!=='interested')act+='<button type="button" class="btn2" data-r="'+esc(r.id)+'" data-s="interested">'+b('İlgileniyorum','I am interested')+'</button>';
      if(st!=='declined')act+='<button type="button" class="btn2" data-r="'+esc(r.id)+'" data-s="declined">'+b('İlgilenmiyorum','Not interested')+'</button>'}
     return '<div class="role"><h3>'+esc(r.title)+'</h3><p class="meta">'+meta.join(' · ')+'</p>'+(chips?'<div class="chips">'+chips+'</div>':'')+'<div class="acts">'+act+'</div></div>'}).join('')})}
- function srcName(j){return j.source==='outsourcing'?'Nora Outsourcing':(j.source==='arbeitnow'?'Arbeitnow':(j.source==='bundesagentur'?'Bundesagentur':'Google Jobs / LinkedIn'))}
+ function srcName(j){var M={outsourcing:'Nora Outsourcing',arbeitnow:'Arbeitnow',bundesagentur:'Bundesagentur',linkedin:'LinkedIn',kariyer:'Kariyer.net',freelancermap:'Freelancermap',jooble:'Jooble',adzuna:'Adzuna',careerjet:'Careerjet',jsearch:'Google Jobs'};return M[j.source]||'İlan'}
  function chipsK(a){return a.length?a.map(function(x){return '<span class="k">'+esc(x)+'</span>'}).join(''):'<span class="ph">–</span>'}
  function srcName2(){return ''}
+ var READY={},aiLeft=null,autoS=false,freeLeft=null,lastQ=null,busy=false;
+ function loadStatus(){loadReady();ensure().then(function(){return fetch(SB+'/functions/v1/search-jobs',{method:'POST',headers:hdr(),body:JSON.stringify({status:true})})}).then(function(r){return r.json()}).then(function(j){if(j.free)freeLeft=j.free.premium?null:j.free.left;if(j.ai_left!=null){aiLeft=j.ai_left;showLeft()}updGo()}).catch(function(){})}
+ function updGo(){var btn=$('jgo');btn.disabled=busy||freeLeft===0||(freeLeft!=null&&$('jq').value.trim()===lastQ);if(!busy)btn.innerHTML=b('Ara','Search')+(freeLeft!=null?'<span style="margin-left:6px">('+freeLeft+')</span>':'');$('prem').hidden=freeLeft!==0}
+ function cmode(m){return (m==='career'||m==='cover')?m:m+'_'+(L()?'en':'tr')}
+ function aiBadge(m,j){return READY[(m==='career'?'00000000-0000-0000-0000-000000000000':j)+'|'+cmode(m)]?' ✓':(aiLeft==null?'':' ('+aiLeft+')')}
+ function showLeft(){document.querySelectorAll('.ai-n').forEach(function(x){x.textContent=aiBadge(x.getAttribute('data-m'),x.getAttribute('data-j'))})}
+ function loadReady(){rpc('my_ai_ready').then(function(x){if(x.ok&&Array.isArray(x.j)){x.j.forEach(function(k){READY[k]=1});showLeft()}})}
+ function premAI(){return '<div class="prem" style="margin:0"><span class="pb">'+b('Yakında','Coming soon')+'</span><b>'+b('Bugünkü yapay zekâ hakkınız doldu','You have used today’s AI allowance')+'</b><p>'+b('Yarın yeniden 3 hakkınız olur. Sınırsız kullanım için Premium paket çok yakında burada.','You get 3 more tomorrow. Unlimited use: the Premium plan is coming soon.')+'</p></div>'}
  function runAI(mode,jid,out,btn){
-  btn.disabled=true;out.hidden=false;out.textContent='…';
+  if(aiLeft===0&&!READY[(mode==='career'?'00000000-0000-0000-0000-000000000000':jid)+'|'+cmode(mode)]){out.hidden=false;out.innerHTML=premAI();return}
+  var old=btn.innerHTML;btn.disabled=true;btn.innerHTML=b('Hazırlanıyor… (~10 sn)','Working… (~10 s)');
+  out.hidden=false;out.innerHTML='<span class="ph">'+b('Yapay zekâ çalışıyor, lütfen bekleyin…','AI is working, please wait…')+'</span>';
+  try{out.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
+  function done(){btn.disabled=false;btn.innerHTML=old}
   ensure().then(function(){return fetch(SB+'/functions/v1/analyze-job',{method:'POST',headers:hdr(),body:JSON.stringify({mode:mode,job_id:jid,lang:L()?'en':'tr'})})})
   .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,j:j}})})
-  .then(function(x){btn.disabled=false;
-   if(!x.ok){out.textContent=tx((x.j&&x.j.error)||'generic');return}
-   out.innerHTML='<div class="ai-h"><span>'+b('Yapay zekâ taslağıdır; göndermeden önce kontrol edin.','AI draft; please review before using.')+'</span></div>';
-   out.appendChild(document.createTextNode(x.j.text))})
-  .catch(function(){btn.disabled=false;out.textContent=tx('network')})}
- $('jres').addEventListener('click',function(e){var t=e.target.closest('button[data-ai]');if(!t)return;var box=t.closest('.jb');runAI(t.getAttribute('data-ai'),t.parentNode.getAttribute('data-j'),box.querySelector('.aiout'),t)});
+  .then(function(x){done();
+   if(!x.ok){if(x.j&&x.j.error==='daily_limit'){aiLeft=0;showLeft();out.innerHTML=premAI();return}out.textContent=tx((x.j&&x.j.error)||'generic');return}
+   if(aiLeft!=null&&!x.j.cached){aiLeft=Math.max(0,aiLeft-1)}READY[(mode==='career'?'00000000-0000-0000-0000-000000000000':jid)+'|'+cmode(mode)]=1;showLeft()
+   out.innerHTML='<div class="ai-h"><span>'+b('Yapay zekâ taslağıdır; kullanmadan önce kontrol edin.','AI draft; please review before using.')+'</span><button type="button" class="btn2 sm cp">'+b('Kopyala','Copy')+'</button></div>';
+   out.appendChild(document.createTextNode(x.j.text));
+   out.querySelector('.cp').addEventListener('click',function(){var t=this;try{navigator.clipboard.writeText(x.j.text).then(function(){t.innerHTML=b('Kopyalandı ✓','Copied ✓')})}catch(e){}});
+   try{out.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}})
+  .catch(function(){done();out.textContent=tx('network')})}
+
  $('jcareer').addEventListener('click',function(){runAI('career',null,$('aicareer'),$('jcareer'))});
- $('jgo').addEventListener('click',function(){
-  var btn=$('jgo'),q=$('jq').value.trim();btn.disabled=true;say('m-js','');$('jres').innerHTML='<p class="ph">'+b('Aranıyor…','Searching…')+'</p>';
+ var JOBS=[],EXTRA=[],SQ='',JBY={};
+ function hidSet(){try{return JSON.parse(localStorage.getItem('nora_hid')||'[]')}catch(e){return []}}
+ function hidAdd(id){try{var a=hidSet();a.push(id);localStorage.setItem('nora_hid',JSON.stringify(a.slice(-500)))}catch(e){}}
+ var TYP={full_time:['Tam zamanlı','Full-time'],fulltime:['Tam zamanlı','Full-time'],permanent:['Kadrolu','Permanent'],contract:['Sözleşmeli','Contract'],contractor:['Sözleşmeli','Contract'],freelance:['Freelance','Freelance'],part_time:['Yarı zamanlı','Part-time'],parttime:['Yarı zamanlı','Part-time'],internship:['Staj','Internship']};
+ function mfRange(){var lo=+$('mf-min').value,hi=+$('mf-max').value;if(lo>hi){var t=lo;lo=hi;hi=t}return [lo,hi]}
+var SEL=null,TAB='det',LIST=[];
+ function chipsOf(j){var ch=[];var cn=j.country;for(var ci=0;ci<CTRY.length;ci++){if(CTRY[ci][0]===cn){cn=L()?CTRY[ci][2]:CTRY[ci][1];break}}var place=[j.location,cn].filter(Boolean);if(place.length)ch.push('<span class="chip2">'+esc(place[0]===place[1]?place[0]:place.join(', '))+'</span>');
+   if(j.mode==='remote')ch.push('<span class="chip2 r">'+b('Uzaktan','Remote')+'</span>');else if(j.mode==='hybrid')ch.push('<span class="chip2 h">'+b('Hibrit','Hybrid')+'</span>');else if(j.mode==='onsite')ch.push('<span class="chip2">'+b('Ofiste','On-site')+'</span>');
+   if(j.req_years)ch.push('<span class="chip2 y">'+b('En az '+j.req_years+' yıl deneyim','At least '+j.req_years+' yrs experience')+'</span>');
+   var ty=j.type&&TYP[String(j.type).toLowerCase().replace(/[\\s-]/g,'_')];if(ty)ch.push('<span class="chip2">'+b(ty[0],ty[1])+'</span>');return ch.join('')}
+ function card(j){JBY[j.id]=j;
+   return '<div class="jb'+(j.id===SEL?' sel':'')+'" data-id="'+esc(j.id)+'" tabindex="0"><span class="sc2">'+j.score+'% '+b('uyum','match')+'</span><h4>'+esc(j.title)+'</h4><p class="meta">'+esc(j.company||'')+'</p></div>'}
+ var PANES={};
+ var TABS=[['det','İlan detayı','Job details'],['compare','Yapay zekâ analizi','AI analysis'],['cover','Ön yazı','Cover letter'],['cv','CV önerisi','CV tips']];
+ function detHtml(j){
+  return '<div class="dh"><div class="dtop"><h3>'+esc(j.title)+'</h3><div class="dact">'+(j.apply_url?'<a class="btn2 gobtn" target="_blank" rel="noopener noreferrer" href="'+esc(j.apply_url)+'">'+b('İlana git','Open posting')+' ↗</a>':'')+'<button type="button" class="ic" data-hide="1" title="'+(L()?'Not interested':'İlgilenmiyorum')+'" aria-label="'+(L()?'Not interested':'İlgilenmiyorum')+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.7a2 2 0 0 0-2 1.7l-1.4 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"/></svg></button></div></div><p class="meta"><span class="src">'+esc(srcName(j))+'</span>'+esc(j.company||'')+'</p><div class="chips2">'+chipsOf(j)+'</div></div>'+
+   '<div class="tabs">'+TABS.map(function(t){return '<button type="button" data-t="'+t[0]+'"'+(t[0]===TAB?' class="on"':'')+'>'+b(t[1],t[2])+(t[0]==='sum'||t[0]==='det'?'':'<span class="ai-n" data-m="'+t[0]+'" data-j="'+esc(j.id)+'">'+aiBadge(t[0],j.id)+'</span>')+'</button>'}).join('')+'</div><div class="jp"></div>'}
+ function showTab(){
+  var det=$('jdet');if(!det||!SEL)return;var j=JBY[SEL],pn=det.querySelector('.jp');
+  det.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-t')===TAB)});
+  if(TAB==='sum'){pn.className='jp';pn.innerHTML='<div class="sg"><b class="g">'+b('Güçlü yönleriniz','Your strengths')+'</b><div>'+chipsK(j.strengths||[])+'</div></div><div class="sg"><b class="w">'+b('Eksik / geliştirilebilir','Gaps')+'</b><div>'+chipsK(j.gaps||[])+'</div></div>';return}
+  pn.className='jp aiout';
+  if(TAB==='det'){pn.className='jp';pn.innerHTML='<span class="ph">'+b('Yükleniyor…','Loading…')+'</span>';var id=SEL;
+   ensure().then(function(){return fetch(SB+'/functions/v1/search-jobs',{method:'POST',headers:hdr(),body:JSON.stringify({detail:id})})}).then(function(r){return r.json()}).then(function(x){if(SEL===id&&TAB==='det')pn.innerHTML='<div class="jtxt">'+fmtDesc(x.description||'')+'</div>'}).catch(function(){pn.textContent=tx('network')});return}
+  var key=SEL+'|'+TAB;
+  if(!PANES[key]){var d=document.createElement('div');d.className='aiout';PANES[key]=d;runAI(TAB,SEL,d,{})}
+  pn.className='jp';pn.innerHTML='';pn.appendChild(PANES[key])}
+ var HLIST=['About The Role','About the Role','About the Job','About the Company','About the Team','About Us','About You','Job Description','Job Summary','Role Overview','Position Summary','Key Responsibilities','Your Responsibilities','Primary Responsibilities','Core Responsibilities','Responsibilities','What You’ll Do','What You Will Do','What You’ll Be Doing','Key Requirements','Requirements','Required Qualifications','Preferred Qualifications','Minimum Qualifications','Qualifications','What We’re Looking For','Who We’re Looking For','Who You Are','Must-have','Must Have','Nice to have','Nice to Have','Bonus Points','Benefits','What We Offer','Perks & Benefits','Perks','Why Join Us','Work Setup','Our Team & Vibe','Our Culture','Tech Stack','Technical Skills','Required Skills','Compensation','Salary','Additional Information','How to Apply','Equal Opportunity','Your Profile','Your Role','The Role','The Team','The Opportunity','To start, you need','Projects you’d join','What you’ll need','What you bring','Why join us','Your tasks','Ihre Aufgaben','Ihre Qualifikationen','Ihr Profil','Dein Profil','Das bieten wir','Wir bieten','Unser Angebot','Aufgaben','Anforderungen','Votre profil','Vos missions','Ce que nous offrons','Sorumluluklar','Aranan Nitelikler','Nitelikler','Gereksinimler','İş Tanımı','Pozisyon Hakkında','Sunduklarımız','Hakkımızda','Yan Haklar','Aranan Özellikler'];
+ function hrx(x){return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/[’']/g,"['’]")}
+ var HL2=HLIST.slice().sort(function(a,b){return b.length-a.length}).map(hrx).join('|');
+ var HEAD=new RegExp('^('+HL2+'|about( the)?( role| us| you)?|what you[\'’]ll (do|bring)|what we offer|nice to have|job description|your role|who you are|we offer)\\s*:?$','i');
+ var HEADIN=new RegExp('\\s*\\b('+HL2+')(?=\\s*:|\\s+[A-Z0-9•\\-–*])\\s*:?\\s*','g');
+ function fmtDesc(t){
+  var raw=String(t).replace(/\r/g,'').replace(/[ \t]+/g,' ');var rl=raw.split('\n').map(function(x){return x.trim()});
+  if(rl.filter(function(x){return x}).length>=4&&raw.indexOf('\n')>-1){
+   var o=[],par=[],lst=false;
+   function fl(){if(par.length){o.push('<p>'+esc(par.join(' '))+'</p>');par=[]}}
+   function cl(){if(lst){o.push('</ul>');lst=false}}
+   for(var i=0;i<rl.length;i++){var l=rl[i];
+    if(!l){fl();cl();continue}
+    if(/^#\S+$/.test(l))continue;
+    var m=l.match(/^[•·●▪■◦*–-]\s+(.*)$/);
+    if(m){fl();if(!lst){o.push('<ul>');lst=true}o.push('<li>'+esc(m[1])+'</li>');continue}
+    cl();
+    var nx=''; for(var k=i+1;k<rl.length;k++){if(rl[k]){nx=rl[k];break}}
+    var first=(i===0||!rl[i-1]);
+    if(first&&nx&&l.length<=70&&!/[.!?,;]$/.test(l)&&l.split(' ').length<=9){fl();o.push('<h5>'+esc(l.replace(/:$/,''))+'</h5>');continue}
+    par.push(l)}
+   fl();cl();return o.join('')}
+  t=String(t).replace(/\s+/g,' ').trim();if(!t)return '<span class="ph">'+b('İlan metni yok.','No description.')+'</span>';
+  t=t.replace(/\s*[•·●▪■◦]\s*/g,'\n• ').replace(/\s+-\s+(?=[A-ZÇĞİÖŞÜ])/g,'\n• ');
+  t=t.replace(/((?:About(?: the)?(?: Role| Us| You)?|Key Responsibilities|Responsibilities|Requirements|Qualifications|What You(?:'|’)ll (?:Do|Bring)|What We Offer|Nice to Have|Benefits|Job Description|Sorumluluklar|Aranan Nitelikler|Nitelikler|Gereksinimler|İş Tanımı|Pozisyon Hakkında|Sunduklarımız|Aufgaben|Anforderungen|Wir bieten))\s*:/g,'\n\n$1:\n');
+  t=t.replace(HEADIN,function(m,h){return '\n\n'+h+'\n'});
+  var lines=t.split('\n'),out=[],par='',list=false;
+  function flush(){if(par){out.push('<p>'+esc(par)+'</p>');par=''}}
+  function sents(x){var m=x.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g)||[x],r=[],cur='';m.forEach(function(z){cur+=z;if(cur.length>260){r.push(cur.trim());cur=''}});if(cur.trim())r.push(cur.trim());return r}
+  lines.forEach(function(l){l=l.trim();if(!l){return}
+   if(l.charAt(0)==='•'){flush();if(!list){out.push('<ul>');list=true}out.push('<li>'+esc(l.slice(1).trim())+'</li>');return}
+   if(list){out.push('</ul>');list=false}
+   var h=l.replace(/:$/,'');if(HEAD.test(h)&&l.length<45){flush();out.push('<h5>'+esc(h)+'</h5>');return}
+   sents(l).forEach(function(z){out.push('<p>'+esc(z)+'</p>')})});
+  if(list)out.push('</ul>');flush();return out.join('')}
+ function selectJob(id,scroll){
+  SEL=id;TAB='det';var j=JBY[id];if(!j)return;
+  document.querySelectorAll('#jres .jb').forEach(function(x){x.classList.toggle('sel',x.getAttribute('data-id')===id)});
+  var det=$('jdet');det.innerHTML=detHtml(j);det.hidden=false;
+  var card=document.querySelector('#jres .jb[data-id="'+id+'"]');
+  if(window.innerWidth<=900&&card){card.after(det);if(scroll)try{det.scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}}
+  else if(!det.parentNode.classList.contains('jsplit')){document.querySelector('#jres .jsplit').appendChild(det)}
+  showTab()}
+ function drawJobs(){
+  var r=mfRange(),lo=r[0],hi=r[1];$('mf-v').textContent='%'+lo+' – %'+hi;
+  var f=$('rng-fill');f.style.left=lo+'%';f.style.width=(hi-lo)+'%';
+  var hid=hidSet(),ok=function(j){return j.score>=lo&&j.score<=hi&&hid.indexOf(j.id)<0};
+  var list=JOBS.filter(ok),ex=EXTRA.filter(ok);
+  $('mf-n').innerHTML=b((list.length+ex.length)+' ilan gösteriliyor',(list.length+ex.length)+' roles shown');
+  if(!JOBS.length&&!EXTRA.length){$('jres').innerHTML='<p class="ph">'+b('Şu an uygun ilan yok. İlanlar her gün güncellenir; farklı bir anahtar sözcük deneyebilirsiniz.','No matching roles right now. Roles refresh daily; try another keyword.')+'</p>';return}
+  var h='';
+  if(SQ&&!list.length)h+='<p class="ph">'+b('Aramanızla eşleşen ilan yok.','Nothing matched your search.')+'</p>';
+  h+=list.map(card).join('');
+  if(ex.length)h+='<h3 class="exh">'+b('CV’nize göre ilanlar','Roles based on your CV')+'</h3>'+ex.map(card).join('');
+  if(!list.length&&!ex.length){$('jres').innerHTML='<p class="ph">'+b('Bu uyum aralığında ilan yok. Aralığı genişletin.','No roles in this range. Widen the range.')+'</p>';return}
+  var all=list.concat(ex);LIST=all;
+  $('jres').innerHTML='<div class="jsplit"><div class="jlist">'+h+'</div><div class="jdet" id="jdet" hidden></div></div>';
+  var pick=all.filter(function(x){return x.id===SEL})[0]||all[0];
+  if(window.innerWidth>900)selectJob(pick.id,false);else SEL=null}
+ $('jres').addEventListener('click',function(e){
+  var hb=e.target.closest('[data-hide]');if(hb&&SEL){hidAdd(SEL);SEL=null;drawJobs();return}
+  var tb=e.target.closest('.tabs button');if(tb){TAB=tb.getAttribute('data-t');showTab();return}
+  var c=e.target.closest('.jb');if(c)selectJob(c.getAttribute('data-id'),true)});
+ ['mf-min','mf-max'].forEach(function(id){$(id).addEventListener('input',drawJobs)});
+ function doSearch(){
+  var btn=$('jgo'),q=$('jq').value.trim();busy=true;btn.disabled=true;btn.innerHTML=b('Aranıyor…','Searching…');say('m-js','');$('jres').innerHTML='<p class="ph">'+b('Aranıyor…','Searching…')+'</p>';
   ensure().then(function(){return fetch(SB+'/functions/v1/search-jobs',{method:'POST',headers:hdr(),body:JSON.stringify({query:q})})})
   .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return {ok:r.ok,status:r.status,j:j}})})
-  .then(function(x){btn.disabled=false;
-   if(x.status===429){$('jres').innerHTML='';say('m-js','daily_limit');return}
-   if(!x.ok){$('jres').innerHTML='';say('m-js','generic');return}
-   var jobs=x.j.jobs||[];
-   if(!jobs.length){$('jres').innerHTML='<p class="ph">'+b('Şu an uygun ilan bulunamadı. İlan havuzu her gün güncellenir; farklı bir anahtar sözcük deneyebilir veya tercihlerinizi genişletebilirsiniz.','No matching roles right now. The pool is refreshed daily; try another keyword or widen your preferences.')+'</p>';return}
-   $('jres').innerHTML=jobs.map(function(j){var meta=[j.company,j.location||j.country].filter(Boolean).map(esc);if(j.remote)meta.push(b('Uzaktan','Remote'));
-    return '<div class="jb"><span class="sc2">'+j.score+'%</span><h4>'+esc(j.title)+'</h4><p class="meta"><span class="src">'+esc(srcName(j))+'</span>'+meta.join(' · ')+'</p>'+
-     '<div class="cmp"><div class="g"><b>'+b('Güçlü yönleriniz','Your strengths')+'</b>'+chipsK(j.strengths||[])+'</div><div class="w"><b>'+b('Eksik / geliştirilebilir','Gaps')+'</b>'+chipsK(j.gaps||[])+'</div></div>'+
-     (j.apply_url?'<a class="btn2" target="_blank" rel="noopener noreferrer" href="'+esc(j.apply_url)+'">'+b('İlana git','Open posting')+'</a>':'<span class="st">'+b('Başvuru için Outsourcing ekibiyle iletişime geçeceğiz','The Outsourcing team will contact you')+'</span>')+'<div class="aibtns" data-j="'+esc(j.id)+'"><button type="button" class="btn2" data-ai="compare">'+b('Yapay zekâ analizi','AI analysis')+'</button><button type="button" class="btn2" data-ai="cover">'+b('Ön yazı','Cover letter')+'</button><button type="button" class="btn2" data-ai="cv">'+b('CV önerisi','CV tips')+'</button></div><div class="aiout" hidden></div></div>'}).join('')})
-  .catch(function(){btn.disabled=false;$('jres').innerHTML='';say('m-js','network')})});
+  .then(function(x){busy=false;if(x.j&&x.j.ai_left!=null){aiLeft=x.j.ai_left;showLeft()}
+   if(x.j&&x.j.free){freeLeft=x.j.free.premium?null:x.j.free.left}
+   if(x.status===402){$('jres').innerHTML='';freeLeft=0;updGo();return}
+   if(x.status===429){$('jres').innerHTML='';say('m-js','daily_limit');updGo();return}
+   if(!x.ok){$('jres').innerHTML='';say('m-js','generic');updGo();return}
+   lastQ=q;updGo();JOBS=x.j.jobs||[];EXTRA=x.j.extra||[];SQ=q;$('mf').hidden=!(JOBS.length||EXTRA.length);drawJobs();try{var t=($('mf').hidden?$('jres'):$('mf'));t.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}})
+  .catch(function(){busy=false;updGo();$('jres').innerHTML='';say('m-js','network')})}
+ $('jq').addEventListener('input',updGo);
+ $('jgo').addEventListener('click',doSearch);
+ function syncW(){var c=$('jcareer'),g=$('jgo'),q=$('jq'),m=$('sum');if(c&&g){var w=c.offsetWidth;if(w>0)g.style.width=w+'px'}if(q&&m&&q.offsetWidth>0){m.style.width=q.offsetWidth+'px'}}
+ try{var ro=new ResizeObserver(syncW);ro.observe($('jcareer'));ro.observe($('jq'))}catch(e){}window.addEventListener('resize',syncW);
  $('roles').addEventListener('click',function(e){var t=e.target.closest('button[data-r]');if(!t)return;t.disabled=true;
   rpc('set_my_match',{p_role:t.getAttribute('data-r'),p_status:t.getAttribute('data-s')}).then(function(x){if(x.ok){say('m-roles','saved',true);loadRoles()}else{t.disabled=false;say('m-roles','generic')}})});
  function loadQuestions(){
@@ -678,11 +799,12 @@ function syncTrv(){var f=$('f-pref'),d=f.querySelector('input[name=tdom]:checked
   var c=cand||{},p=c.prefs||{};
   $('pv-1').innerHTML=row(b('Ad soyad','Full name'),esc(c.full_name))+row(b('E-posta','Email'),esc(c.email))+row(b('Telefon','Phone'),esc(c.phone))+row(b('Ülke','Country'),esc(c.country))+row(b('Güncel unvan','Current title'),esc(c.headline))+row(b('Deneyim','Experience'),c.years_experience==null?'':esc(c.years_experience)+b(' yıl',' years'))+row(b('Yetkinlikler','Skills'),esc((c.skills||[]).join(', ')));
   var h='';
-  if(KIND[p.kind])h+=row(b('Çalışma şekli','Engagement'),b(KIND[p.kind][0],KIND[p.kind][1]));
-  if((p.work||[]).length)h+=row(b('Çalışma modeli','Work model'),p.work.map(function(w){return WORK[w]?b(WORK[w][0],WORK[w][1]):''}).join(', '));
+  var ek=ekind(p),er=erate(p),md=p.modes||p.work||[];
+  if(KINDC[ek])h+=row(b('Çalışma türü','Employment type'),b(KINDC[ek][0],KINDC[ek][1]));
+  if(md.length)h+=row(b('Çalışma şekli','Work mode'),md.map(function(w){return WORK[w]?b(WORK[w][0],WORK[w][1]):''}).join(', '));
   if(AV[p.availability])h+=row(b('Müsaitlik','Availability'),b(AV[p.availability][0],AV[p.availability][1]));
   if(Array.isArray(p.countries)&&p.countries.length)h+=row(b('Ülkeler','Countries'),p.countries.map(function(x){return nm(CTRY,x)}).join(', '));
-  if(p.rate_amount!=null)h+=row(b(p.rate_period==='day'?'Günlük ücret':'Aylık ücret',p.rate_period==='day'?'Daily rate':'Monthly salary'),esc(p.rate_amount)+' '+esc(CUR[p.rate_cur]||p.rate_cur||''));
+  if(er)h+=row(b(er.day?'Günlük ücret':'Aylık ücret',er.day?'Daily rate':'Monthly salary'),esc(er.amount)+' '+esc(CUR[er.cur]||er.cur||''));
   if(Array.isArray(p.langs)&&p.langs.length)h+=row(b('Diller','Languages'),p.langs.map(function(x){return nm(LANG,x.l)+' ('+b('K','S')+' '+lvn(x.sp)+' · '+b('O','R')+' '+lvn(x.rd)+' · '+b('Y','W')+' '+lvn(x.wr)+')'}).join('<br>'));
   if(p.travel_dom!=null||p.travel_int!=null){var tv=[];
    if(p.travel_dom)tv.push(b('Yurt içi','Domestic')+(TF[p.travel_dom_freq]?' – '+b(TF[p.travel_dom_freq][0],TF[p.travel_dom_freq][1]):''));
